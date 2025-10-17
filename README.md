@@ -13,7 +13,7 @@ Medusa funciona melhor com redes, não sendo tão adequado para a web.
 
 ## Montando o Ambiente
 
-* Criadas duas máquinas virtuais com Virtual Box da Oracle:
+Criadas duas máquinas virtuais com Virtual Box da Oracle:
 1. Kali Linux
 2. Metasploitable 2
 
@@ -42,7 +42,7 @@ Segue abaixo as portas abertas descobertas no Metaspoitable:
 
 A versão dos sistemas está tão exposta quanto as portas abertas, sendo possível utilizar as vulnerabilidades de cada versão revelada.
 
-![Tentando entrar pelo canal FTP](.../no-admin-neither-pwd.png "Entrando no canal FTP do Metasploitable")
+![Tentando entrar pelo canal FTP](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/admin_pwd_found.png)
 
 Nesse momento, nós supostamente "não sabemos" o login e a senha do Metasploitable, mas podemos descobrir com Brute Force e entrar no sistema.
 
@@ -50,7 +50,7 @@ Nesse momento, nós supostamente "não sabemos" o login e a senha do Metasploita
 
 Primeiro vamos criar um dicionário de possíveis alternativas para testar a segurança da máquina antes de ir diretamente ao Brute Force.
 
-![Criando Dicionários](.../dictionaries.png "Dicionário de possíveis login e senha")
+![Criando Dicionários](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/dictionaries.png)
 
 Com isso, podemos preparar nosso ataque:
 
@@ -67,19 +67,19 @@ medusa -h 192.168.56.10 -U users.txt -P pass.txt -M ftp -t 6
 Não encontrei, porquê escrevi uma das senhas errado (masfadmin).
 Mas lógico que foi de propósito ;D
 
-### Com a senha digitada corretamente no dicionário
+### Com a senha digitada incorretamente no dicionário
 
-![Com a senha digitada corretamente](.../admin_pwd_found.png "Dicionário de possíveis login e senha")
+![Com a senha digitada corretamente](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/no_name_neither_pwd.png)
 
 ## 3 - Entrando via Web
 
 Aqui temos o site para tentar entrar no Metasploitable via porta HTTP. O Metasploitable não está conectado à internet, mas sua porta está aberta na rede, sendo possível a infiltração.
 
-![DVWA](.../dvwa.png "DVWA")
+![DVWA](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/dvwa.png)
 
-Ao falhar o login, descobrimos os parâmetros que o site permite ser acessado. Além disso, ele exibe uma mensagem de "Login Failed". Podemos usar isso.
+Ao falhar o login, descobrimos os parâmetros que o site permite ser acessado. Além disso, ele exibe uma mensagem de "Login failed". Podemos usar isso.
 
-![Parâmetros de Login](.../login_failed.png "Parâmetros de Login")
+![Parâmetros de Login](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/failed_login.png)
 
 Com os parâmetros, podemos usar outra forma de Brute Force:
 
@@ -90,7 +90,7 @@ medusa -h 192.168.56.10 -U users.txt -P pass.txt -M http \
 -m 'FAIL=Login failed' -t 6
 ~~~~
 
-![Mais sucessos](.../more_successes.png "Mais sucessos")
+![Mais sucessos](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/more_successes.png)
 
 ## 4 - Ataque em cadeia, enumeração SMB + password spraying
 
@@ -170,7 +170,7 @@ Usando o smbclient, podemos entrar no Metasploitable através no Kali Linux.
 mbclient -L //192.168.56.10 -U msfadmin
 ``
 
-![Sistema penetrado](.../system_breached.png "Sistema penetrado")
+![Sistema penetrado](https://github.com/ShlomoChanoch/dio-medusa-brute-force/blob/main/assets/system_breached.png)
 
 E é assim que a salsicha é feita.
 
@@ -202,3 +202,4 @@ Voltada para usuários mais experientes. É flexível e personalizável, permiti
 ## Conclusão
 
 Não é preciso ser um gênio para invadir um sistema, e sim ter tempo e paciência diante de um sistema vulnerável. Não negligencie o básico. Use senhas fortes, mantenha as boas práticas de segurança para que as portas do sistema estejam sempre seguras.
+
